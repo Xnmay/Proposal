@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,34 +14,6 @@
     * {
       box-sizing: border-box;
     }
-
-    .memories-button-container {
-  text-align: center;
-  margin: 35px auto 20px;
-}
-
-.memories-button-container p {
-  color: #986078;
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.memories-btn {
-  display: inline-block;
-  padding: 15px 32px;
-  background: linear-gradient(135deg, #ff6b81, #d6336c);
-  color: white;
-  text-decoration: none;
-  font-size: 17px;
-  border-radius: 35px;
-  font-weight: bold;
-  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
-  transition: 0.3s ease;
-}
-
-.memories-btn:hover {
-  transform: translateY(-4px);
-}
 
     body {
       margin: 0;
@@ -154,6 +126,51 @@
       color: #d6336c;
     }
 
+    /* MEMORIES BUTTON */
+
+    .memories-section {
+      text-align: center;
+      margin: 45px auto 25px;
+      padding: 25px 15px;
+    }
+
+    .memories-section p {
+      color: #986078;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .memories-btn {
+      display: inline-block;
+      padding: 16px 35px;
+      background: linear-gradient(135deg, #ff6b81, #d6336c);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 40px;
+      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
+      transition: all 0.3s ease;
+      animation: gentlePulse 2s infinite;
+      cursor: pointer;
+    }
+
+    .memories-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 25px rgba(214, 51, 108, 0.4);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
+      }
+      50% {
+        box-shadow: 0 6px 25px rgba(214, 51, 108, 0.55);
+      }
+    }
+
     .footer {
       margin-top: 30px;
       color: #a35d78;
@@ -198,6 +215,11 @@
       .letter {
         font-size: 14.5px;
         line-height: 1.85;
+      }
+
+      .memories-btn {
+        font-size: 15px;
+        padding: 14px 27px;
       }
     }
   </style>
@@ -333,13 +355,20 @@
       </div>
     </div>
 
-    <!-- BUTTON TO OPEN THE SEPARATE MEMORIES PAGE -->
-    <div class="memories-button-container">
-      <p>And now... let's relive some beautiful moments together. ❤️</p>
+    <!-- MEMORIES BUTTON: SEPARATE PAGE -->
+
+    <div class="memories-section">
+
+      <p>
+        And now... let's take a little walk down memory lane. ❤️
+        <br>
+        Some moments deserve to be relived.
+      </p>
 
       <a href="memories.html" class="memories-btn">
         📸 Relive Our Memories ❤️
       </a>
+
     </div>
 
     <div class="footer">
@@ -370,3 +399,4 @@
 
 </body>
 </html>
+```
