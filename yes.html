@@ -15,6 +15,34 @@
       box-sizing: border-box;
     }
 
+    .memories-button-container {
+  text-align: center;
+  margin: 35px auto 20px;
+}
+
+.memories-button-container p {
+  color: #986078;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.memories-btn {
+  display: inline-block;
+  padding: 15px 32px;
+  background: linear-gradient(135deg, #ff6b81, #d6336c);
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  border-radius: 35px;
+  font-weight: bold;
+  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
+  transition: 0.3s ease;
+}
+
+.memories-btn:hover {
+  transform: translateY(-4px);
+}
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -303,6 +331,15 @@
         </div>
 
       </div>
+    </div>
+
+    <!-- BUTTON TO OPEN THE SEPARATE MEMORIES PAGE -->
+    <div class="memories-button-container">
+      <p>And now... let's relive some beautiful moments together. ❤️</p>
+
+      <a href="memories.html" class="memories-btn">
+        📸 Relive Our Memories ❤️
+      </a>
     </div>
 
     <div class="footer">
