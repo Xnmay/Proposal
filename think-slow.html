@@ -20,6 +20,7 @@
       background: linear-gradient(135deg, #ffd6e2, #fff0f4, #ffc4d5);
       text-align: center;
       color: #853653;
+      overflow: hidden;
     }
 
     .card {
@@ -29,6 +30,7 @@
       max-width: 440px;
       width: 100%;
       box-shadow: 0 12px 35px #d88ba555;
+      position: relative;
     }
 
     .emoji { font-size: 70px; }
@@ -56,6 +58,8 @@
     .no {
       background: #f5dce5;
       color: #853653;
+      position: relative;
+      transition: left 0.15s ease, top 0.15s ease;
     }
 
     #extra {
@@ -92,7 +96,7 @@
       YES! ❤️
     </button>
 
-    <button class="no" onclick="showMessage()">
+    <button class="no" id="noBtn" type="button">
       Still NO 🙈
     </button>
 
@@ -110,9 +114,35 @@
   </div>
 
   <script>
-    function showMessage() {
-      document.getElementById('extra').style.display = 'block';
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+      const padding = 15;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.random() * maxX);
+      const randomY = Math.max(padding, Math.random() * maxY);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.style.zIndex = "9999";
     }
+
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    noBtn.addEventListener("touchstart", function(e) {
+      e.preventDefault();
+      moveButton();
+    });
+
+    noBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveButton();
+    });
   </script>
+
 </body>
 </html>
