@@ -1,129 +1,733 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Little Memory Book ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-html{min-height:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;padding:42px 18px 60px;font-family:'Segoe UI',sans-serif;color:#fff4f7;background:
-radial-gradient(ellipse at 15% 15%,#733d78 0%,transparent 42%),
-radial-gradient(ellipse at 85% 80%,#a33c69 0%,transparent 42%),
-linear-gradient(135deg,#170e29,#35152f,#581e42);background-attachment:fixed}
-header{text-align:center;max-width:760px;margin:0 auto 34px}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#ffd58a;font-size:12px;font-weight:700}
-h1{font:clamp(34px,6vw,54px)/1.15 Georgia,serif;color:#ffe0eb;margin:14px 0}
-.intro{color:#f8dce8;line-height:1.8;font-size:16px}
-.scrapbook{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;align-items:center}
-.polaroid{background:#fffaf4;color:#563346;padding:12px 12px 17px;box-shadow:0 14px 30px #09041466;transform:rotate(var(--tilt));transition:transform .25s ease,box-shadow .25s ease}
-.polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.035);box-shadow:0 20px 38px #09041488;z-index:3}
-.polaroid img{display:block;width:100%;height:260px;object-fit:contain;background:#eee5e5}
-.caption{text-align:center;font:16px/1.35 'Segoe UI',sans-serif;margin:13px 2px 0}
-.number{text-align:center;color:#a16b7f;font-size:11px;letter-spacing:2px;margin-top:6px}
-.back{text-align:center;margin:48px auto 0}
-.back a{display:inline-block;text-decoration:none;color:#35152f;background:linear-gradient(135deg,#ffe3a5,#ffc5d6);padding:14px 25px;border-radius:30px;font-weight:700;box-shadow:0 5px 20px #ffc5d655}
-@media(max-width:760px){.scrapbook{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 16px}.polaroid{padding:9px 9px 14px}.polaroid img{height:220px}.caption{font-size:14px}}
-@media(max-width:460px){body{padding:32px 13px 45px}.scrapbook{grid-template-columns:1fr;max-width:330px;gap:28px}.polaroid img{height:300px}}
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 35px 18px 60px;
+  font-family: 'Poppins', sans-serif;
+  color: #563c47;
+  background:
+    radial-gradient(circle at 10% 15%, #ffe1e8 0%, transparent 25%),
+    radial-gradient(circle at 90% 50%, #f9dce7 0%, transparent 25%),
+    radial-gradient(circle at 20% 90%, #fbe8d5 0%, transparent 25%),
+    #f7efe5;
+  overflow-x: hidden;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .55;
+  animation: float 6s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 3%; font-size: 30px; }
+.f2 { top: 35%; right: 4%; font-size: 25px; animation-delay: 1s; }
+.f3 { top: 68%; left: 4%; font-size: 22px; animation-delay: 2s; }
+.f4 { top: 85%; right: 5%; font-size: 32px; animation-delay: 3s; }
+.f5 { top: 5%; right: 12%; font-size: 20px; animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 0;
+  pointer-events: none;
+  animation: heartFloat linear forwards;
+  opacity: 0;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  85% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* HEADER */
+
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 45px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #f5d4dc;
+  color: #a04e69;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  box-shadow: 2px 4px 10px #a04e691c;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 58px);
+  line-height: 1.2;
+  color: #8d405e;
+  margin: 20px 0 12px;
+}
+
+.subtitle {
+  font-family: 'Caveat', cursive;
+  color: #c17b8e;
+  font-size: 25px;
+  margin: 0 0 15px;
+}
+
+.intro {
+  color: #765b65;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.divider {
+  text-align: center;
+  color: #cf8b9e;
+  font-size: 22px;
+  letter-spacing: 12px;
+  margin: 25px 0 40px;
+}
+
+/* SCRAPBOOK GRID */
+
+.scrapbook {
+  position: relative;
+  z-index: 1;
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 32px;
+  align-items: center;
+}
+
+/* POLAROID PHOTOS */
+
+.polaroid {
+  position: relative;
+  background: #fffdf8;
+  color: #563346;
+  padding: 13px 13px 18px;
+  margin: 0;
+  border: 1px solid #f0e5df;
+  box-shadow:
+    0 5px 10px #7b53601c,
+    0 15px 28px #7b53602a;
+  transform: rotate(var(--tilt));
+  opacity: 1;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    opacity .7s ease;
+}
+
+/* REVEAL ON SCROLL */
+
+.js-ready .polaroid {
+  opacity: 0;
+  transform: translateY(35px) rotate(var(--tilt));
+}
+
+.js-ready .polaroid.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt));
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-9px) scale(1.045);
+  box-shadow: 0 20px 40px #7b536044;
+  z-index: 5;
+}
+
+/* WASHI TAPE */
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  width: 75px;
+  height: 20px;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: #eeb8c4c9;
+  opacity: .85;
+  z-index: 2;
+}
+
+.polaroid:nth-child(3n)::before {
+  background: #f4d49bc9;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.polaroid:nth-child(3n + 1)::before {
+  background: #c8d9c5c9;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #eee5e5;
+}
+
+.caption {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 13px 2px 0;
+  color: #704458;
+}
+
+.number {
+  text-align: center;
+  color: #b78b98;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 7px;
+  font-weight: 600;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 22px;
+  z-index: 3;
+  bottom: 43px;
+  right: -10px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.polaroid:nth-child(even) .sticker {
+  right: auto;
+  left: -12px;
+  transform: rotate(-12deg);
+}
+
+/* MIDDLE NOTE */
+
+.middle-note {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 75px auto;
+  padding: 28px 20px;
+  text-align: center;
+  background: #fffaf4;
+  border: 1px dashed #d9a2ae;
+  box-shadow: 5px 8px 20px #79506016;
+  transform: rotate(-1deg);
+}
+
+.middle-note p {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(25px, 4vw, 34px);
+  color: #a34e6b;
+  margin: 0;
+}
+
+.middle-note span {
+  display: block;
+  font-size: 13px;
+  color: #9d7884;
+  margin-top: 10px;
+}
+
+/* ENDING MESSAGE */
+
+.ending {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 85px auto 35px;
+  text-align: center;
+  padding: 35px 22px;
+  background: #fffaf4;
+  border-radius: 4px;
+  box-shadow: 0 12px 35px #7950601c;
+  border: 1px solid #f0dce0;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.ending.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ending h2 {
+  font-family: 'Playfair Display', serif;
+  color: #974a66;
+  font-size: 27px;
+  margin: 0 0 15px;
+}
+
+.ending p {
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  line-height: 1.5;
+  color: #80576a;
+  margin: 10px 0;
+}
+
+.ending .signature {
+  font-size: 19px;
+  color: #bd7b91;
+  margin-top: 20px;
+}
+
+/* BACK BUTTON */
+
+.back {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin: 45px auto 0;
+}
+
+.back a {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, #c87591, #a84e70);
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 6px 18px #a84e7040;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.back a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #a84e7055;
+}
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 35px;
+  color: #a9828e;
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+  .scrapbook {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 18px;
+  }
+
+  .polaroid {
+    padding: 10px 10px 15px;
+  }
+
+  .polaroid img {
+    height: 220px;
+  }
+
+  .caption {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:460px) {
+  body {
+    padding: 30px 15px 45px;
+  }
+
+  .scrapbook {
+    grid-template-columns: 1fr;
+    max-width: 310px;
+    gap: 38px;
+  }
+
+  .polaroid img {
+    height: 300px;
+  }
+
+  .intro {
+    font-size: 13px;
+  }
+
+  .middle-note {
+    margin: 55px auto;
+  }
+
+  .ending {
+    margin-top: 60px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .polaroid,
+  .ending,
+  .js-ready .polaroid {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- FLOATING DECORATIONS -->
+
+<div class="floating f1">💕</div>
+<div class="floating f2">✨</div>
+<div class="floating f3">♡</div>
+<div class="floating f4">🌷</div>
+<div class="floating f5">⭐</div>
+
 <header>
-<div class="eyebrow">A few pages from us · 2027</div>
-<h1>Our Little Memory Book ❤️</h1>
-<p class="intro">Twenty-two little snapshots, a thousand feelings, and so many moments I’m glad we got to keep. Every picture has a story — and I love that these stories have you in them. 💗</p>
+  <div class="eyebrow">A few pages from us · 2027</div>
+
+  <h1>Our Little Memory Book ❤️</h1>
+
+  <div class="subtitle">Little moments, endless feelings... ♡</div>
+
+  <p class="intro">
+    Twenty-two little snapshots, a thousand feelings, and so many moments
+    I’m glad we got to keep. Every picture has a story — and I love that
+    these stories have you in them. 💗
+  </p>
+
+  <div class="divider">♡ ✧ ♡ ✧ ♡</div>
 </header>
+
 <main class="scrapbook">
+
 <figure class="polaroid" style="--tilt:-3deg">
 <img src="photos/memory-01.jpg" alt="Memory 1: A little closer, a little happier" loading="lazy">
 <figcaption class="caption">A little closer, a little happier</figcaption>
 <div class="number">MEMORY 01</div>
-</figure><figure class="polaroid" style="--tilt:2deg">
+<span class="sticker">💗</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:2deg">
 <img src="photos/memory-02.jpg" alt="Memory 2: One of our favourite little outings" loading="lazy">
 <figcaption class="caption">One of our favourite little outings</figcaption>
 <div class="number">MEMORY 02</div>
-</figure><figure class="polaroid" style="--tilt:-2deg">
+<span class="sticker">✨</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-2deg">
 <img src="photos/memory-03.jpg" alt="Memory 3: A moment I want to remember" loading="lazy">
 <figcaption class="caption">A moment I want to remember</figcaption>
 <div class="number">MEMORY 03</div>
-</figure><figure class="polaroid" style="--tilt:3deg">
+<span class="sticker">🌷</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:3deg">
 <img src="photos/memory-04.jpg" alt="Memory 4: Us, in our own little world" loading="lazy">
 <figcaption class="caption">Us, in our own little world</figcaption>
 <div class="number">MEMORY 04</div>
-</figure><figure class="polaroid" style="--tilt:-1deg">
+<span class="sticker">♡</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-1deg">
 <img src="photos/memory-05.jpg" alt="Memory 5: The smiles say it all" loading="lazy">
 <figcaption class="caption">The smiles say it all</figcaption>
 <div class="number">MEMORY 05</div>
-</figure><figure class="polaroid" style="--tilt:2.5deg">
+<span class="sticker">🥹</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:2.5deg">
 <img src="photos/memory-06.jpg" alt="Memory 6: Just us being us" loading="lazy">
 <figcaption class="caption">Just us being us</figcaption>
 <div class="number">MEMORY 06</div>
-</figure><figure class="polaroid" style="--tilt:-3.5deg">
+<span class="sticker">💕</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-3.5deg">
 <img src="photos/memory-07.jpg" alt="Memory 7: A night to remember" loading="lazy">
 <figcaption class="caption">A night to remember</figcaption>
 <div class="number">MEMORY 07</div>
-</figure><figure class="polaroid" style="--tilt:1.5deg">
+<span class="sticker">🌙</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:1.5deg">
 <img src="photos/memory-08.jpg" alt="Memory 8: Cake, smiles and a memory" loading="lazy">
 <figcaption class="caption">Cake, smiles and a memory</figcaption>
 <div class="number">MEMORY 08</div>
-</figure><figure class="polaroid" style="--tilt:-2deg">
+<span class="sticker">🎂</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-2deg">
 <img src="photos/memory-09.jpg" alt="Memory 9: A little candid moment" loading="lazy">
 <figcaption class="caption">A little candid moment</figcaption>
 <div class="number">MEMORY 09</div>
-</figure><figure class="polaroid" style="--tilt:3deg">
+<span class="sticker">📸</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:3deg">
 <img src="photos/memory-10.jpg" alt="Memory 10: Side by side" loading="lazy">
 <figcaption class="caption">Side by side</figcaption>
 <div class="number">MEMORY 10</div>
-</figure><figure class="polaroid" style="--tilt:-1.5deg">
+<span class="sticker">💞</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-1.5deg">
 <img src="photos/memory-11.jpg" alt="Memory 11: A quiet little moment together" loading="lazy">
 <figcaption class="caption">A quiet little moment together</figcaption>
 <div class="number">MEMORY 11</div>
-</figure><figure class="polaroid" style="--tilt:2.5deg">
+<span class="sticker">☁️</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:2.5deg">
 <img src="photos/memory-12.jpg" alt="Memory 12: Our kind of adventure" loading="lazy">
 <figcaption class="caption">Our kind of adventure</figcaption>
 <div class="number">MEMORY 12</div>
-</figure><figure class="polaroid" style="--tilt:-3deg">
+<span class="sticker">🌻</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-3deg">
 <img src="photos/memory-13.jpg" alt="Memory 13: A favourite frame of us" loading="lazy">
 <figcaption class="caption">A favourite frame of us</figcaption>
 <div class="number">MEMORY 13</div>
-</figure><figure class="polaroid" style="--tilt:1deg">
+<span class="sticker">❤️</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:1deg">
 <img src="photos/memory-14.jpg" alt="Memory 14: A memory worth keeping" loading="lazy">
 <figcaption class="caption">A memory worth keeping</figcaption>
 <div class="number">MEMORY 14</div>
-</figure><figure class="polaroid" style="--tilt:2deg">
+<span class="sticker">✨</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:2deg">
 <img src="photos/memory-15.jpg" alt="Memory 15: Always better together" loading="lazy">
 <figcaption class="caption">Always better together</figcaption>
 <div class="number">MEMORY 15</div>
-</figure><figure class="polaroid" style="--tilt:-2.5deg">
+<span class="sticker">🫶</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-2.5deg">
 <img src="photos/memory-16.jpg" alt="Memory 16: A little snapshot of happiness" loading="lazy">
 <figcaption class="caption">A little snapshot of happiness</figcaption>
 <div class="number">MEMORY 16</div>
-</figure><figure class="polaroid" style="--tilt:3deg">
+<span class="sticker">🌸</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:3deg">
 <img src="photos/memory-17.jpg" alt="Memory 17: One for the memory book" loading="lazy">
 <figcaption class="caption">One for the memory book</figcaption>
 <div class="number">MEMORY 17</div>
-</figure><figure class="polaroid" style="--tilt:-1deg">
+<span class="sticker">💌</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-1deg">
 <img src="photos/memory-18.jpg" alt="Memory 18: A lovely day with you" loading="lazy">
 <figcaption class="caption">A lovely day with you</figcaption>
 <div class="number">MEMORY 18</div>
-</figure><figure class="polaroid" style="--tilt:2deg">
+<span class="sticker">☀️</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:2deg">
 <img src="photos/memory-19.jpg" alt="Memory 19: The two of us" loading="lazy">
 <figcaption class="caption">The two of us</figcaption>
 <div class="number">MEMORY 19</div>
-</figure><figure class="polaroid" style="--tilt:-3deg">
+<span class="sticker">💕</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-3deg">
 <img src="photos/memory-20.jpg" alt="Memory 20: A smile I adore" loading="lazy">
 <figcaption class="caption">A smile I adore</figcaption>
 <div class="number">MEMORY 20</div>
-</figure><figure class="polaroid" style="--tilt:1.5deg">
+<span class="sticker">🥰</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:1.5deg">
 <img src="photos/memory-21.jpg" alt="Memory 21: A moment from our story" loading="lazy">
 <figcaption class="caption">A moment from our story</figcaption>
 <div class="number">MEMORY 21</div>
-</figure><figure class="polaroid" style="--tilt:-2deg">
+<span class="sticker">📖</span>
+</figure>
+
+<figure class="polaroid" style="--tilt:-2deg">
 <img src="photos/memory-22.jpg" alt="Memory 22: More memories, more reasons to smile" loading="lazy">
 <figcaption class="caption">More memories, more reasons to smile</figcaption>
 <div class="number">MEMORY 22</div>
+<span class="sticker">💖</span>
 </figure>
+
 </main>
-<div class="back"><a href="index.html">Back to the beginning ❤️</a></div>
+
+<!-- MIDDLE NOTE -->
+
+<section class="middle-note">
+  <p>Some days become memories...</p>
+  <p>Some people become home. ♡</p>
+  <span>And somehow, you became both. 💗</span>
+</section>
+
+<!-- ENDING -->
+
+<section class="ending">
+  <h2>And that's not even the best part... ✨</h2>
+
+  <p>
+    If I could relive a thousand moments,
+    <br>
+    I'd still choose the ones with you. ❤️
+  </p>
+
+  <p>
+    Here's to more random pictures,
+    <br>
+    silly laughs, long conversations
+    <br>
+    and beautiful days together. 🥹
+  </p>
+
+  <p class="signature">
+    Made with all my heart, just for you. 💗
+  </p>
+</section>
+
+<div class="back">
+  <a href="index.html">♡ Back to the beginning ♡</a>
+</div>
+
+<footer>
+  a little scrapbook of us · forever a favourite ✨
+</footer>
+
+<!-- ANIMATION SCRIPT -->
+
+<script>
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* REVEAL PHOTOS AS YOU SCROLL */
+
+if (!reduceMotion) {
+  document.body.classList.add("js-ready");
+
+  const photos = document.querySelectorAll(".polaroid");
+
+  const photoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        photoObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  photos.forEach((photo, index) => {
+    photo.style.transitionDelay = (index % 3) * 100 + "ms";
+    photoObserver.observe(photo);
+  });
+
+  /* REVEAL THE FINAL MESSAGE */
+
+  const ending = document.querySelector(".ending");
+
+  const endingObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        ending.classList.add("visible");
+        endingObserver.unobserve(ending);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  endingObserver.observe(ending);
+}
+
+/* FLOATING HEARTS */
+
+const symbols = ["❤️", "💕", "♡", "💗", "✨"];
+
+function createHeart() {
+  if (reduceMotion) return;
+
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  heart.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 7) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 15000);
+}
+
+if (!reduceMotion) {
+  setInterval(createHeart, 900);
+}
+</script>
+
 </body>
 </html>
